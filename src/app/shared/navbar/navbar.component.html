@@ -1,0 +1,90 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <!-- Logo -->
+    <div class="navbar-logo">
+      <a routerLink="/" class="logo-link">
+        🎮 <span class="logo-text">PixelMarket</span>
+      </a>
+    </div>
+
+    <!-- Menu pour desktop -->
+    <div class="navbar-menu">
+      <a routerLink="/marketplace" class="nav-link">Marketplace</a>
+
+      <!-- Pour les créateurs -->
+      <ng-container *ngIf="isCreator">
+        <a routerLink="/creator/my-assets" class="nav-link">Mes Assets</a>
+        <a routerLink="/creator/upload" class="nav-link">Upload</a>
+      </ng-container>
+
+      <!-- Pour les admins -->
+      <ng-container *ngIf="isAdmin">
+        <a routerLink="/admin/dashboard" class="nav-link admin-link"
+          >👑 Admin</a
+        >
+      </ng-container>
+    </div>
+
+    <!-- Actions droite -->
+    <div class="navbar-actions">
+      <!-- Panier -->
+      <a routerLink="/cart" class="cart-icon" *ngIf="isAuthenticated">
+        🛒
+        <span class="cart-count" *ngIf="cartItemCount > 0">
+          {{ cartItemCount }}
+        </span>
+      </a>
+
+      <!-- Menu utilisateur -->
+      <div class="user-menu">
+        <ng-container *ngIf="!isAuthenticated; else userLoggedIn">
+          <a routerLink="/login" class="btn btn-outline">Connexion</a>
+          <a routerLink="/register" class="btn btn-primary">Inscription</a>
+        </ng-container>
+
+        <ng-template #userLoggedIn>
+          <div class="dropdown">
+            <button class="user-dropdown-btn">
+              👤 {{ currentUser?.username }}
+            </button>
+            <div class="dropdown-content">
+              <a routerLink="/user/profile">Mon Profil</a>
+              <a routerLink="/user/purchases">Mes Achats</a>
+              <a routerLink="/user/reviews">Mes Avis</a>
+              <div class="dropdown-divider"></div>
+              <a (click)="logout()" class="logout-link">Déconnexion</a>
+            </div>
+          </div>
+        </ng-template>
+      </div>
+
+      <!-- Menu mobile -->
+      <button class="mobile-menu-btn" (click)="toggleMenu()">☰</button>
+    </div>
+  </div>
+
+  <!-- Menu mobile -->
+  <div class="mobile-menu" *ngIf="isMenuOpen">
+    <a routerLink="/marketplace" (click)="toggleMenu()">Marketplace</a>
+
+    <ng-container *ngIf="isCreator">
+      <a routerLink="/creator/my-assets" (click)="toggleMenu()">Mes Assets</a>
+      <a routerLink="/creator/upload" (click)="toggleMenu()">Upload</a>
+    </ng-container>
+
+    <ng-container *ngIf="isAdmin">
+      <a routerLink="/admin/dashboard" (click)="toggleMenu()">Admin</a>
+    </ng-container>
+
+    <div class="mobile-auth" *ngIf="!isAuthenticated">
+      <a routerLink="/login" (click)="toggleMenu()">Connexion</a>
+      <a routerLink="/register" (click)="toggleMenu()">Inscription</a>
+    </div>
+
+    <div class="mobile-user" *ngIf="isAuthenticated">
+      <a routerLink="/user/profile" (click)="toggleMenu()">Mon Profil</a>
+      <a routerLink="/user/purchases" (click)="toggleMenu()">Mes Achats</a>
+      <a (click)="logout(); toggleMenu()">Déconnexion</a>
+    </div>
+  </div>
+</nav>

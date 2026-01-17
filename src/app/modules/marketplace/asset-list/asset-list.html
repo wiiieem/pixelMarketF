@@ -1,0 +1,76 @@
+<div class="asset-list-container">
+  <h1>Marketplace</h1>
+
+  <div class="filters-bar">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Rechercher un asset..."
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="applyFilters()"
+    />
+
+    <select class="filter-select" [(ngModel)]="selectedEngine" (ngModelChange)="applyFilters()">
+      <option value="">Tous les moteurs</option>
+      <option value="Unity">Unity</option>
+      <option value="Unreal">Unreal</option>
+      <option value="Godot">Godot</option>
+      <option value="GameMaker">GameMaker</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <select class="filter-select" [(ngModel)]="selectedType" (ngModelChange)="applyFilters()">
+      <option value="">Tous les types</option>
+      <option value="3D Model">3D Model</option>
+      <option value="Sprite">Sprite</option>
+      <option value="Sound">Sound</option>
+      <option value="Texture">Texture</option>
+      <option value="UI">UI</option>
+    </select>
+
+    <select class="filter-select" [(ngModel)]="priceFilter" (ngModelChange)="applyFilters()">
+      <option value="">Tous les prix</option>
+      <option value="0-20">0€ - 20€</option>
+      <option value="20-50">20€ - 50€</option>
+      <option value="50+">50€+</option>
+    </select>
+  </div>
+
+  @if (loading) {
+  <div class="loading">Chargement...</div>
+  } @else if (filteredAssets.length === 0) {
+  <div class="no-results">Aucun résultat trouvé</div>
+  } @else {
+  <div class="assets-grid">
+    @for (asset of paginatedAssets; track asset.id) {
+    <div class="asset-card">
+      <img [src]="asset.thumbnailUrl" [alt]="asset.title" />
+      <div class="asset-info">
+        <h3 [title]="asset.title">{{ asset.title }}</h3>
+        <div class="badges">
+          <span class="engine-badge">{{ asset.engine }}</span>
+          <span class="type-badge">{{ asset.type }}</span>
+        </div>
+        <p class="price">{{ asset.price }} DT</p>
+        <div class="actions">
+          <button class="btn-detail" [routerLink]="['/marketplace/asset', asset.id]">
+            Voir détails
+          </button>
+          <button class="btn-cart" (click)="addToCart(asset)">🛒 Ajouter</button>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+
+  <div class="pagination" *ngIf="totalPages > 1">
+    <button [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">
+      ← Précédent
+    </button>
+    <span>Page {{ currentPage }} / {{ totalPages }}</span>
+    <button [disabled]="currentPage === totalPages" (click)="changePage(currentPage + 1)">
+      Suivant →
+    </button>
+  </div>
+  }
+</div>

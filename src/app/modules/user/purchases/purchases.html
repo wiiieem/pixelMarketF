@@ -1,0 +1,18 @@
+<div class="purchases-container">
+  <h2>Mes Achats</h2>
+
+  @if (purchases.length === 0) {
+  <p class="no-purchases">Vous n'avez pas encore d'achats.</p>
+  } @else {
+  <div class="purchases-list">
+    @for (purchase of purchases; track purchase.id) {
+    <div class="purchase-item">
+      <h3>{{ purchase.name }}</h3>
+      <p>{{ purchase.description }}</p>
+      <span class="price">{{ purchase.price }} DT</span>
+      <span class="date">{{ purchase.date | date }}</span>
+    </div>
+    }
+  </div>
+  }
+</div>

@@ -1,0 +1,68 @@
+<div class="home-container">
+  <section class="hero-banner">
+    <h1>Marketplace pour développeurs de jeux</h1>
+    <p>Trouvez les meilleurs assets pour vos projets</p>
+
+    <div class="engine-buttons">
+      <button
+        class="engine-btn unity"
+        routerLink="/marketplace/assets"
+        [queryParams]="{ engine: 'Unity' }"
+      >
+        🎮 Explorer Unity
+      </button>
+      <button
+        class="engine-btn unreal"
+        routerLink="/marketplace/assets"
+        [queryParams]="{ engine: 'Unreal' }"
+      >
+        🔷 Explorer Unreal
+      </button>
+      <button class="engine-btn all" routerLink="/marketplace/assets">✨ Voir tout</button>
+    </div>
+  </section>
+
+  <section class="featured-section">
+    <h2>Assets Populaires</h2>
+    <div class="assets-grid">
+      @for (asset of popularAssets; track asset.id) {
+      <div class="asset-card">
+        <img [src]="asset.thumbnailUrl" [alt]="asset.title" />
+        <div class="asset-info">
+          <h3>{{ asset.title }}</h3>
+          <span class="engine-badge">{{ asset.engine }}</span>
+          <p class="price">{{ asset.price }} DT</p>
+          <button class="btn-primary" [routerLink]="['/marketplace/asset', asset.id]">
+            Voir détails
+          </button>
+        </div>
+      </div>
+      }
+    </div>
+  </section>
+
+  <section class="new-section">
+    <h2>Nouveautés</h2>
+    <div class="assets-grid">
+      @for (asset of newAssets; track asset.id) {
+      <div class="asset-card">
+        <img [src]="asset.thumbnailUrl" [alt]="asset.title" />
+        <div class="asset-info">
+          <h3>{{ asset.title }}</h3>
+          <span class="engine-badge">{{ asset.engine }}</span>
+          <p class="price">{{ asset.price }} DT</p>
+          <button class="btn-primary" [routerLink]="['/marketplace/asset', asset.id]">
+            Voir détails
+          </button>
+        </div>
+      </div>
+      }
+    </div>
+  </section>
+
+  <section class="creator-cta">
+    <h2>Devenez Créateur</h2>
+    <p>Vendez vos créations et gagnez de l'argent</p>
+    <button class="btn-secondary" routerLink="/creator/upload">Publier un asset</button>
+  </section>
+</div>
